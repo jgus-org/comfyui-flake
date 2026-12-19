@@ -10,7 +10,7 @@ The product is `overlays.default`, applied to your own package set:
 | --------- | --------------------------------------------------------------- |
 | `comfyui` | Launcher: runs `python3 <app>/main.py "$@"` on the pinned tree. |
 
-The pinned app tree travels in the launcher's own closure. What is published separately is the app's python environment as `comfyui.baseLayer`, because an image build reuses it as the layer most stable first: a version change re-tars only the layer that moved. It is one environment, not a stack of them: in a package set `scipy` and `torch` are built against that set's own `numpy`, so the payload is coherent only as one set.
+The overlay builds the app against the package set it is applied to; the Python environment is not published as a separate output.
 
 The payload's names are upstream's own declarations: the flake reads them from `requirements.txt` in the pinned source at eval time. This flake names no dependency of its own. Where the app imports something upstream's requirements do not declare, that name joins the list in `flake.nix` as an addition to the read names, with the import that needs it as the reason.
 
