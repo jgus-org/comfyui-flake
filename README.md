@@ -12,6 +12,8 @@ The product is `overlays.default`, applied to your own package set:
 
 The pinned app tree travels in the launcher's closure. The overlay builds the app and its Python dependencies against the package set you apply it to; the Python environment is not published as a separate output. In a package set, `scipy` and `torch` are built against that set's `numpy`, so the dependencies must remain coherent as one set.
 
+The payload's names are upstream's own declarations: the flake reads them from `requirements.txt` in the pinned source at eval time. This flake names no dependency of its own. Where the app imports something upstream's requirements do not declare, that name joins the list in `flake.nix` as an addition to the read names, with the import that needs it as the reason.
+
 ## CUDA comes from your package set
 
 The overlay adds no CUDA stack. The GPU stack is the `torch` of the package set you apply the overlay to, so apply it to a package set configured for CUDA (`cudaSupport`, `cudaPackages`, `cudaCapabilities`) and the app gets CUDA the way every other GPU workload here does.
